@@ -18,7 +18,10 @@ class Dessert:
     def is_healthy(self):
         if self.calories is None:
             return False
-        return self.calories < 200
+        try:
+            return int(self.calories) < 200
+        except (ValueError, TypeError):
+            return False
 
     def is_delicious(self):
         return True
